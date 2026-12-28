@@ -23,75 +23,35 @@ const questions = [
             "Colorful Style Sheets"
         ],
         answer: "Cascading Style Sheets"
+    },
+    {
+        question: "Which tag is used to create a link in HTML?",
+        options: ["<link>", "<a>", "<href>", "<url>"],
+        answer: "<a>"
+    },
+    {
+        question: "Which symbol is used for comments in JavaScript?",
+        options: ["//", "##", "<!-- -->", "**"],
+        answer: "//"
+    },
+    {
+        question: "Which property changes text color in CSS?",
+        options: ["font-size", "background", "color", "margin"],
+        answer: "color"
+    },
+    {
+        question: "Which HTML tag creates a paragraph?",
+        options: ["<h1>", "<p>", "<div>", "<br>"],
+        answer: "<p>"
+    },
+    {
+        question: "Which keyword declares a variable in JavaScript?",
+        options: ["int", "var", "string", "define"],
+        answer: "var"
+    },
+    {
+        question: "Which HTML tag is used for the largest heading?",
+        options: ["<h6>", "<head>", "<h1>", "<title>"],
+        answer: "<h1>"
     }
 ];
-
-let currentQuestion = 0;
-let score = 0;
-
-const startBtn = document.getElementById("start-btn");
-const container = document.querySelector(".quiz-container");
-
-startBtn.addEventListener("click", startQuiz);
-
-function startQuiz() {
-    currentQuestion = 0;
-    score = 0;
-    showQuestion();
-}
-
-function showQuestion() {
-    const q = questions[currentQuestion];
-
-    container.innerHTML = `
-        <h2>Question ${currentQuestion + 1} of ${questions.length}</h2>
-        <h3>${q.question}</h3>
-        <div id="options"></div>
-        <p id="feedback"></p>
-    `;
-
-    q.options.forEach(option => {
-        const btn = document.createElement("button");
-        btn.textContent = option;
-        btn.className = "option-btn";
-
-        btn.addEventListener("click", () => {
-            if (option === q.answer) {
-                score++;
-                document.getElementById("feedback").textContent = "Correct!";
-            } else {
-                document.getElementById("feedback").textContent =
-                    "Correct answer: " + q.answer;
-            }
-
-            document.querySelectorAll(".option-btn").forEach(b => {
-                b.disabled = true;
-            });
-
-            const nextBtn = document.createElement("button");
-            nextBtn.textContent = "Next Question";
-            nextBtn.addEventListener("click", nextQuestion);
-            container.appendChild(nextBtn);
-        });
-
-        document.getElementById("options").appendChild(btn);
-    });
-}
-
-function nextQuestion() {
-    currentQuestion++;
-
-    if (currentQuestion < questions.length) {
-        showQuestion();
-    } else {
-        showResult();
-    }
-}
-
-function showResult() {
-    container.innerHTML = `
-        <h1>Quiz Completed!</h1>
-        <h2>Your Score: ${score} / ${questions.length}</h2>
-        <button onclick="location.reload()">Restart Quiz</button>
-    `;
-}
